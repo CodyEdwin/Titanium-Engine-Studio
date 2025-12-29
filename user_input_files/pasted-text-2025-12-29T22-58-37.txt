@@ -1,0 +1,50 @@
+Create a detailed, step-by-step prompt for an AI coding agent specialized in Java development. The agent should use this prompt to generate and implement a complete Java project using Gradle as the build system. The project has two main phases:
+Phase 1: Revamp LibGDX as the Core Game Engine
+
+Start by initializing a new Java Gradle project structured for a game engine, incorporating LibGDX (version 1.12.1 or latest stable) as the base dependency via Gradle.
+Completely revamp LibGDX to support full AAA-level 3D game development. This includes:
+Enhancing the rendering pipeline to support advanced PBR (Physically Based Rendering) with Vulkan backend integration (via LWJGL) for better performance on modern GPUs, including ray tracing hooks if feasible.
+Upgrading physics integration by replacing or extending Box2D/3D with a custom wrapper around Bullet Physics or JMonkeyEngine's physics module for realistic simulations, including ragdoll, vehicle, and soft-body dynamics.
+Adding advanced audio processing with OpenAL upgrades for spatial audio, reverb, and integration with FMOD or similar for high-fidelity sound design.
+Implementing a modular entity-component-system (ECS) architecture on top of LibGDX's scene graph, inspired by Ashley or Artemis, optimized for large-scale worlds with thousands of entities.
+Incorporating networking via a custom layer using KryoNet or Netty for multiplayer support, including client-server architecture, lag compensation, and anti-cheat hooks.
+Adding AI frameworks by integrating Behavior Trees (via GDX-AI) with machine learning hooks (using Deeplearning4j for Java-based neural nets).
+Ensuring cross-platform compatibility (Desktop, Android, iOS, Web via GWT) with scalable asset loading for high-res textures and models.
+Optimize for performance: Add multithreading for asset streaming, occlusion culling, LOD (Level of Detail) management, and GPU instancing.
+Document all changes in a 'revamp_notes.md' file within the project, explaining deviations from standard LibGDX and why they enable AAA features.
+
+
+Phase 2: Build a Comprehensive Development Platform (Suite)
+
+Transform the project into a full-fledged game development suite, where the revamped LibGDX engine serves as the runtime core. The suite should be a desktop application (using JavaFX for the UI framework, integrated with LibGDX for rendering previews) that provides an all-in-one environment for creating a 3D AAA game from concept to deployment.
+The root frame of the suite is the main JavaFX Stage (window), structured as a modular IDE-like interface with:
+A top menu bar for file operations, project management, and help.
+A left sidebar for asset browser and tool selectors.
+A central tabbed pane for active editors and previews.
+A bottom status bar for logs, build output, and performance metrics.
+A right properties panel for context-sensitive editing.
+
+Integrate every essential tool required for full 3D AAA game development from start to finish. Be exhaustive and specific: List each tool, describe its functionality, and explain precisely how it integrates into the root frame (e.g., as a tab, panel, dialog, or embedded view). Ensure tools communicate seamlessly with the revamped LibGDX engine (e.g., real-time previews in a LibGDX viewport embedded via JavaFX canvas integration).
+Specific tools to integrate:
+Project Wizard and Asset Manager: Functionality: Create new projects, import/export assets (FBX, OBJ, GLTF models; PNG/DDS textures; WAV/OGG audio). Integration: Accessible via top menu 'File > New Project'; asset manager as a dockable left sidebar tree view, with drag-and-drop to central editors; auto-syncs with engine's asset pipeline for hot-reloading.
+3D Model Editor: Functionality: Basic modeling tools (vertex/edge/face manipulation, extrusion, UV unwrapping) using a custom wrapper around Java3D or jMonkeyEngine's geometry tools. Integration: Opens in a central tab with a 3D viewport (LibGDX-rendered); properties panel on right for material assignments; toolbar at top of tab for tools like select, move, rotate.
+Texture and Material Editor: Functionality: Paint textures, generate normals/PBR maps; shader-based material preview. Use Java's ImageIO extended with custom filters. Integration: Dedicated central tab with split view (left: texture canvas, right: material preview via embedded LibGDX scene); integrates with asset browser for loading base images; right panel for parameter sliders (roughness, metallic, etc.).
+Animation and Rigging Tool: Functionality: Skeleton rigging, keyframe animation, inverse kinematics; import from Blender/Maya formats. Use a custom animation library built on LibGDX's AnimationController. Integration: Central tab with timeline at bottom, 3D viewport in center (LibGDX preview); left sidebar for bone hierarchy; export animations directly to engine assets.
+Level Editor: Functionality: Drag-and-drop scene building, terrain sculpting, lighting placement (point, spot, directional with shadows). Use LibGDX's ModelBatch for rendering. Integration: Primary central tab with grid-based 3D view; toolbar for entity placement; right panel for entity properties (position, scale, scripts); real-time playtesting button that launches engine in a sub-window.
+Shader Editor: Functionality: GLSL code editor with live compilation and error highlighting; preview on sample models. Integration: Central tab with code editor (using RSyntaxTextArea library); bottom split pane for compile logs; embedded LibGDX preview pane on right that updates on save.
+Particle System Editor: Functionality: Design emitters for fire, smoke, explosions with parameters (lifetime, velocity, color over time). Extend LibGDX's ParticleEffect. Integration: Central tab with parameter sliders on left, real-time LibGDX preview in center; timeline for keyframing effects.
+AI Behavior Editor: Functionality: Visual node-based editor for behavior trees (e.g., patrol, attack, flee). Use GraphStream for graph visualization. Integration: Central tab with drag-and-drop nodes; right panel for node properties; test button to simulate in LibGDX preview.
+Audio Editor: Functionality: Waveform editing, mixing tracks, applying effects (echo, pitch shift). Use Java Sound API extended. Integration: Central tab with waveform view; timeline for layering sounds; preview button ties to engine's audio system.
+Script Editor and Debugger: Functionality: Lua or Java-based scripting IDE with syntax highlighting, breakpoints; hot-reload into engine. Use LuaJ or custom embedding. Integration: Central tab with code editor; bottom console for output; integrate debugger toolbar with step-into/over; links to entities in level editor.
+Profiler and Performance Tools: Functionality: CPU/GPU usage graphs, memory leaks detection, frame rate analysis. Use Java's built-in profiling hooks with VisualVM integration. Integration: Dockable bottom panel; activates during playtest mode, overlaying metrics on LibGDX preview.
+Version Control Integration: Functionality: Git support for commit, branch, merge. Use JGit library. Integration: Top menu 'Version Control' with dialogs; status indicators in asset browser; auto-commit on major changes.
+Build and Deployment Tool: Functionality: Compile to executables (JAR, APK, etc.), package assets, optimize for platforms. Extend Gradle tasks. Integration: Top menu 'Build > Run'; progress bar in bottom status; options dialog for target platforms.
+Collaboration Tools: Functionality: Real-time co-editing via shared sessions (using WebSocket with Netty). Integration: Top menu 'Collaborate'; user list in right panel; changes propagate to shared LibGDX previews.
+Documentation and Tutorial System: Functionality: In-app help with searchable wiki, video tutorials. Use embedded Markdown viewer. Integration: Help menu opens in a modal dialog; context-sensitive tooltips link to docs.
+
+Ensure the suite is modular: Each tool as a separate Gradle sub-module for easy extension.
+Use Gradle for dependency management: Include libs like JavaFX (javafx-sdk), JGit, GraphStream, RSyntaxTextArea, etc.
+Provide a 'README.md' with setup instructions, and generate sample code for a basic AAA game demo (e.g., open-world explorer) to test the suite.
+Output the entire project structure, code files, and build scripts in a zipped archive or detailed text description for implementation.
+
+The AI agent should prioritize clean, object-oriented Java code, follow best practices (e.g., MVC pattern for UI), and ensure everything is open-source compatible where possible. If any external dependencies require licenses, note them. Test the revamped engine and suite for basic functionality before finalizing.
