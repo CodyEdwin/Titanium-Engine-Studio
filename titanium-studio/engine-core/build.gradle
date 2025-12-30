@@ -1,0 +1,37 @@
+// Engine Core Module - Base game engine with LibGDX
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    // LibGDX Core (version 1.12.1)
+    implementation 'com.badlogicgames.gdx:gdx:1.12.1'
+    implementation 'com.badlogicgames.gdx:gdx-backend-lwjgl3:1.12.1'
+    implementation 'com.badlogicgames.gdx:gdx-backend-headless:1.12.1'
+
+    // LWJGL 3 for native windowing and OpenGL/Vulkan
+    implementation 'org.lwjgl:lwjgl:3.3.1.1'
+    implementation 'org.lwjgl:lwjgl-opengl:3.3.1.1'
+    implementation 'org.lwjgl:lwjgl-glfw:3.3.1.1'
+
+    // Physics - Bullet Physics wrapper
+    implementation 'com.badlogicgames.gdx:gdx-bullet:1.12.1'
+
+    // AI - Behavior Trees
+    implementation 'com.badlogicgames.gdx:gdx-ai:1.8.2'
+
+    // Networking - KryoNet
+    implementation 'com.github.esotericsoftware:kryonet:2.22.0-RC1'
+
+    // Utilities
+    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'org.apache.commons:commons-lang3:3.14.0'
+
+    // Testing
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.mockito:mockito-core:5.5.0'
+}
+
+test {
+    useJUnit()
+}

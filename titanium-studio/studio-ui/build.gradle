@@ -1,0 +1,42 @@
+// Studio UI Module - JavaFX Editor Interface
+plugins {
+    id 'application'
+}
+
+application {
+    mainClass = 'com.titanium.studio.TitaniumStudio'
+}
+
+dependencies {
+    implementation project(':engine-core')
+    implementation project(':engine-desktop')
+    implementation project(':studio-tools')
+    implementation project(':common')
+
+    // JavaFX 17
+    implementation 'org.openjfx:javafx-base:17.0.2'
+    implementation 'org.openjfx:javafx-graphics:17.0.2'
+    implementation 'org.openjfx:javafx-controls:17.0.2'
+    implementation 'org.openjfx:javafx-fxml:17.0.2'
+    implementation 'org.openjfx:javafx-swing:17.0.2'
+    implementation 'org.openjfx:javafx-web:17.0.2'
+
+    // RSyntaxTextArea for code editing
+    implementation 'com.fifesoft:rsyntaxtextarea:3.3.0'
+
+    // JGit for version control
+    implementation 'org.eclipse.jgit:org.eclipse.jgit:6.7.0.202309050840-r'
+
+    // GraphStream for visualization
+    implementation 'org.graphstream:gs-core:2.0'
+
+    // Jackson for JSON
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
+
+    // ControlsFX for advanced UI controls
+    implementation 'org.controlsfx:controlsfx:11.1.2'
+
+    // Testing
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.testfx:testfx-junit:4.0.16-alpha'
+}

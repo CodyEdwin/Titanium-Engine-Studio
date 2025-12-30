@@ -1,0 +1,35 @@
+// Titanium Engine & Studio - Root Build Configuration
+plugins {
+    id 'java-library'
+}
+
+allprojects {
+    group 'com.titanium'
+    version '1.0.0-alpha'
+
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.compilerArgs << '-parameters'
+    }
+}
+
+subprojects {
+    apply plugin: 'java-library'
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+}
+
+task cleanAll(type: Delete) {
+    delete rootProject.buildDir
+    subprojects*.buildDir.each { delete it }
+}

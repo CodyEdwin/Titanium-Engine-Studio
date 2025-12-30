@@ -1,0 +1,101 @@
+# Titanium Studio - .gitignore
+
+# Gradle build outputs
+.gradle/
+build/
+out/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+*.launch
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Generated files
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.tar
+
+# Log files
+*.log
+logs/
+
+# Test reports
+test-results/
+build-reports/
+
+# Native libraries
+*.dll
+*.so
+*.dylib
+*.a
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Cache files
+.cache/
+.hypothesis/
+.pytest_cache/
+__pycache__/
+
+# Distribution files
+dist/
+release/
+
+# Android
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# iOS
+*.mobileprovision
+*.ipa
+
+# Web (GWT/TeaVM)
+*.cache.html
+gwt-unitCache/
+war/
+
+# Security
+*.pem
+*.key
+*.crt
+secrets/
+
+# Backup files
+*~
+.bak
+*.backup
+
+# Editor temporary files
+*~
+.*.sw?
+.fuse_hidden*
+.nfs*
+.svn/
+
+# Project-specific ignores
+assets/generated/
+native/

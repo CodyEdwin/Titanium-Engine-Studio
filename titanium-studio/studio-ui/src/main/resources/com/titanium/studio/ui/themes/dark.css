@@ -1,0 +1,267 @@
+/* Titanium Studio - Dark Theme */
+
+* {
+    -fx-font-family: "Segoe UI", "Roboto", "Helvetica Neue", sans-serif;
+    -fx-font-size: 13px;
+}
+
+/* Main window background */
+.root {
+    -fx-background-color: #1e1e1e;
+    -fx-text-fill: #cccccc;
+}
+
+/* Menu bar */
+.menu-bar {
+    -fx-background-color: #3c3c3c;
+    -fx-padding: 2 10 2 10;
+}
+
+.menu-bar .menu {
+    -fx-text-fill: #ffffff;
+}
+
+.menu-bar .menu:hover {
+    -fx-background-color: #505050;
+}
+
+.menu-bar .menu:showing {
+    -fx-background-color: #505050;
+}
+
+.menu-item {
+    -fx-text-fill: #ffffff;
+}
+
+.menu-item:hover {
+    -fx-background-color: #094771;
+}
+
+/* Toolbars */
+.tool-bar {
+    -fx-background-color: #2d2d2d;
+    -fx-padding: 4 8 4 8;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: #404040;
+}
+
+.tool-bar .button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cccccc;
+    -fx-padding: 4 8 4 8;
+}
+
+.tool-bar .button:hover {
+    -fx-background-color: #404040;
+}
+
+.tool-bar .button:pressed {
+    -fx-background-color: #505050;
+}
+
+.tool-bar .separator {
+    -fx-background-color: #505050;
+}
+
+/* Sidebar panels */
+.titled-pane {
+    -fx-text-fill: #ffffff;
+}
+
+.titled-pane > .title {
+    -fx-background-color: #333333;
+    -fx-padding: 5 10 5 10;
+}
+
+.titled-pane > .title:hover {
+    -fx-background-color: #404040;
+}
+
+.titled-pane > .content {
+    -fx-background-color: #252526;
+    -fx-padding: 0;
+}
+
+/* Tree views */
+.tree-view {
+    -fx-background-color: #252526;
+    -fx-border-color: transparent;
+}
+
+.tree-view .tree-cell {
+    -fx-text-fill: #cccccc;
+    -fx-padding: 4 0 4 5;
+}
+
+.tree-view .tree-cell:selected {
+    -fx-background-color: #094771;
+}
+
+.tree-view .tree-cell:hover {
+    -fx-background-color: #37373d;
+}
+
+/* Tab pane */
+.tab-pane {
+    -fx-background-color: #1e1e1e;
+}
+
+.tab-pane .tab-header-area {
+    -fx-background-color: #2d2d2d;
+    -fx-padding: 3 0 0 0;
+}
+
+.tab-pane .tab {
+    -fx-background-color: #2d2d2d;
+    -fx-text-fill: #cccccc;
+    -fx-padding: 5 15 5 15;
+    -fx-border-width: 0 0 2 0;
+    -fx-border-color: transparent;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #1e1e1e;
+    -fx-border-color: #007acc;
+}
+
+.tab-pane .tab:hover {
+    -fx-background-color: #383838;
+}
+
+.tab-pane .tab-close-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cccccc;
+}
+
+.tab-pane .tab-close-button:hover {
+    -fx-background-color: #c9302c;
+    -fx-text-fill: white;
+}
+
+/* Text fields */
+.text-field {
+    -fx-background-color: #3c3c3c;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #555555;
+    -fx-padding: 4 8 4 8;
+}
+
+.text-field:focused {
+    -fx-border-color: #007acc;
+}
+
+/* Sliders */
+.slider .track {
+    -fx-background-color: #555555;
+}
+
+.slider .thumb {
+    -fx-background-color: #cccccc;
+}
+
+.slider .thumb:hover {
+    -fx-background-color: #ffffff;
+}
+
+/* Progress bar */
+.progress-bar {
+    -fx-background-color: #555555;
+}
+
+.progress-bar .track {
+    -fx-background-color: #404040;
+}
+
+.progress-bar .bar {
+    -fx-background-color: #007acc;
+}
+
+/* Color picker */
+.color-picker {
+    -fx-background-color: #3c3c3c;
+}
+
+.color-picker .color-rect {
+    -fx-border-color: #555555;
+}
+
+/* Split pane */
+.split-pane {
+    -fx-background-color: #1e1e1e;
+}
+
+.split-pane .split-divider {
+    -fx-background-color: #404040;
+}
+
+/* Table view */
+.table-view {
+    -fx-background-color: #252526;
+    -fx-table-cell-border-color: #404040;
+}
+
+.table-view .column-header {
+    -fx-background-color: #333333;
+    -fx-text-fill: #ffffff;
+}
+
+.table-view .table-row-cell {
+    -fx-background-color: #252526;
+    -fx-text-fill: #cccccc;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #094771;
+}
+
+/* Scroll bars */
+.scroll-bar {
+    -fx-background-color: #2d2d2d;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #505050;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #606060;
+}
+
+/* Status bar */
+.status-bar {
+    -fx-background-color: #007acc;
+    -fx-text-fill: white;
+}
+
+/* Labels */
+.label {
+    -fx-text-fill: #cccccc;
+}
+
+/* TitledPane content styling */
+.titled-pane .content {
+    -fx-background-color: transparent;
+}
+
+/* Profiler chart */
+.profiler-chart {
+    -fx-background-color: #2d2d2d;
+}
+
+.profiler-chart .chart-line-symbol {
+    -fx-background-color: #007acc;
+}
+
+.profiler-chart .chart-series-line {
+    -fx-stroke: #007acc;
+}
+
+/* Separator */
+.separator {
+    -fx-background-color: #404040;
+}
+
+/* Check menu item */
+.check-menu-item:checked {
+    -fx-mark-color: #007acc;
+}

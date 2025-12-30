@@ -1,0 +1,24 @@
+// Engine Desktop Module - Desktop platform implementation
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    implementation project(':engine-core')
+    implementation project(':common')
+
+    // LWJGL 3 with Vulkan support
+    implementation 'org.lwjgl:lwjgl:3.3.1.1'
+    implementation 'org.lwjgl:lwjgl-opengl:3.3.1.1'
+    implementation 'org.lwjgl:lwjgl-glfw:3.3.1.1'
+    implementation 'org.lwjgl:lwjgl-vulkan:3.3.1.1'
+
+    // JavaFX for editor embedding
+    implementation 'org.openjfx:javafx-base:17.0.2'
+    implementation 'org.openjfx:javafx-graphics:17.0.2'
+    implementation 'org.openjfx:javafx-controls:17.0.2'
+    implementation 'org.openjfx:javafx-fxml:17.0.2'
+
+    // Testing
+    testImplementation 'junit:junit:4.13.2'
+}
