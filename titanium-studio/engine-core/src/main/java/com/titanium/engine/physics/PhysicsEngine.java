@@ -1,20 +1,24 @@
 package com.titanium.engine.physics;
 
-import com.badlogic.physics3d.World;
-import com.badlib.math.Vector3;
+import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.physics.box2d.World;
+import com.badlogic.gdx.physics.box2d.RayCastCallback;
 import com.titanium.engine.ecs.ECSManager;
 import com.titanium.engine.ecs.Component;
 import com.titanium.engine.ecs.ECSSystem;
 
 /**
- * Physics Engine - Manages physics simulation using Bullet Physics
+ * Physics Engine - Manages physics simulation using Box2D
  *
  * Provides:
  * - Rigid body dynamics
  * - Collision detection and response
- * - Soft body simulation (cloth, ropes)
- * - Ragdoll systems
- * - Vehicle physics
+ * - Joint systems (revolute, prismatic, distance, etc.)
+ * - Ray casting
+ * - Trigger volumes
+ *
+ * Note: For 3D physics with Bullet Physics, use the gdx-bullet extension
+ * This implementation uses Box2D which is the default LibGDX physics system
  */
 public class PhysicsEngine {
 
@@ -29,12 +33,12 @@ public class PhysicsEngine {
     public void initialize(PhysicsConfiguration config) {
         this.config = config;
 
-        // Create Bullet world with gravity
+        // Create world with gravity
         Vector3 gravity = new Vector3(0, config.gravity, 0);
         this.world = new World(gravity);
 
         // Configure collision detection
-        world.setContactIteratorFilter(null);
+        world.setContactListener(null);
     }
 
     public void create() {
@@ -43,7 +47,7 @@ public class PhysicsEngine {
 
     public void update(float deltaTime) {
         // Step physics simulation
-        world.stepSimulation(deltaTime, config.maxSubSteps, config.fixedTimeStep);
+        world.step(deltaTime, config.velocityIterations, config.positionIterations);
     }
 
     public void dispose() {
@@ -56,23 +60,15 @@ public class PhysicsEngine {
     }
 
     public void addRigidBody(RigidBody body) {
-        world.addRigidBody(body.getLibGDXBody());
+        world.createBody(body.getLibGDXBody());
     }
 
     public void removeRigidBody(RigidBody body) {
-        world.removeRigidBody(body.getLibGDXBody());
+        world.destroyBody(body.getLibGDXBody());
     }
 
-    public void addSoftBody(SoftBody body) {
-        world.addSoftBody(body.getLibGDXSoftBody());
-    }
-
-    public void addCollisionObject(CollisionObject object) {
-        world.addCollisionObject(object.getLibGDXObject());
-    }
-
-    public RaycastResult raycast(Vector3 start, Vector3 end) {
-        return new RaycastResult(world.raycast(start, end));
+    public void raycast(Vector3 start, Vector3 end, RayCastCallback callback) {
+        world.rayCast(start, end, callback);
     }
 
     public PhysicsSystem getPhysicsSystem() {
@@ -84,11 +80,11 @@ public class PhysicsEngine {
      */
     public static class PhysicsConfiguration {
         public float gravity = -9.81f;
-        public int maxSubSteps = 6;
-        public float fixedTimeStep = 1f / 60f;
-        public boolean softBodySupport = false;
-        public boolean vehicleSupport = true;
-        public boolean debugDraw = false;
+        public int velocityIterations = 6;
+        public int positionIterations = 2;
+        public boolean allowSleep = true;
+        public boolean warmStarting = true;
+        public boolean continuousCollision = true;
     }
 
     /**
@@ -98,18 +94,18 @@ public class PhysicsEngine {
         private final boolean hit;
         private final Vector3 hitPoint;
         private final Vector3 hitNormal;
-        private final CollisionObject collisionObject;
+        private final float fraction;
 
-        public RaycastResult(boolean hit, Vector3 hitPoint, Vector3 hitNormal, CollisionObject object) {
+        public RaycastResult(boolean hit, Vector3 hitPoint, Vector3 hitNormal, float fraction) {
             this.hit = hit;
             this.hitPoint = hitPoint;
             this.hitNormal = hitNormal;
-            this.collisionObject = object;
+            this.fraction = fraction;
         }
 
         public boolean isHit() { return hit; }
         public Vector3 getHitPoint() { return hitPoint; }
         public Vector3 getHitNormal() { return hitNormal; }
-        public CollisionObject getCollisionObject() { return collisionObject; }
+        public float getFraction() { return fraction; }
     }
 }

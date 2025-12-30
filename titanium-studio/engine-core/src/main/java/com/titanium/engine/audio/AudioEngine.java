@@ -1,7 +1,8 @@
 package com.titanium.engine.audio;
 
-import com.badlogic.audio.*;
-import com.badlib.math.Vector3;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.audio.AudioDevice;
+import com.badlogic.gdx.math.Vector3;
 
 /**
  * Audio Engine - Manages all audio playback and processing

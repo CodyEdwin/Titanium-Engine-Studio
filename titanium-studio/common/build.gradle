@@ -3,6 +3,12 @@ plugins {
     id 'java-library'
 }
 
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
 dependencies {
     // Logging
     implementation 'org.slf4j:slf4j-api:2.0.9'

@@ -1,7 +1,8 @@
 package com.titanium.engine.audio;
 
-import com.badlib.audio.Sound;
-import com.badlib.math.Vector3;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.audio.Sound;
+import com.badlogic.gdx.math.Vector3;
 import java.util.*;
 
 /**

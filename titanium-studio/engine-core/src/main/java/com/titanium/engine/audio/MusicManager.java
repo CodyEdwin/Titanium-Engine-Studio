@@ -1,6 +1,7 @@
 package com.titanium.engine.audio;
 
-import com.badlib.audio.Music;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.audio.Music;
 import java.util.*;
 
 /**

@@ -67,7 +67,7 @@ public class EngineConfiguration {
 
         public Builder physics(PhysicsConfiguration physics) {
             config.physics = physics;
-            return this this;
+            return this;
         }
 
         public Builder audio(AudioConfiguration audio) {

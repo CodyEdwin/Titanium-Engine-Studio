@@ -1,11 +1,12 @@
 package com.titanium.engine.ai;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.ai.btree.BehaviorTree;
 import com.badlogic.ai.btree.BehaviorTreeParser;
 import com.badlogic.ai.btree.annotation.Task;
 import com.badlogic.ai.fsm.StateMachine;
 import com.badlogic.ai.steering.SteeringBehavior;
-import com.badlib.math.Vector3;
+import com.badlogic.gdx.math.Vector3;
 import java.util.*;
 
 /**
